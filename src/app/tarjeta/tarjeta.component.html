@@ -1,0 +1,38 @@
+<div class="header">
+  <h1>👩‍💻 Tarjeta de Presentación</h1>
+
+</div>
+
+<div class="tarjeta-container">
+  <div class="tarjeta" [class.oscuro]="fondoOscuro">
+    <img [src]="foto" alt="Foto de perfil" class="foto">
+    <h2>{{ nombre }}</h2>
+    <p><strong>Carrera:</strong> {{ carrera }}</p>
+    <p><strong>Edad:</strong> {{ edad }}</p>
+    <p><strong>Correo:</strong> {{ correo }}</p>
+
+    <button (click)="toggleInfo()">
+      {{ mostrarInfoExtra ? 'Ocultar' : 'Mostrar' }} información extra
+    </button>
+
+    <button (click)="cambiarColorFondo()">
+      Cambiar color de fondo
+    </button>
+
+    <div *ngIf="mostrarInfoExtra" class="info-extra">
+      <p><strong>Hobbies:</strong></p>
+      <ul>
+        <li *ngFor="let hobby of hobbies">{{ hobby }}</li>
+      </ul>
+
+      <p><strong>Skills:</strong></p>
+      <ul>
+        <li *ngFor="let skill of skills">{{ skill }}</li>
+      </ul>
+
+      <p><em>"Sigue aprendiendo, sigue creciendo."</em></p>
+    </div>
+  </div>
+</div>
+
+
