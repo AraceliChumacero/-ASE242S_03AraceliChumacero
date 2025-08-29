@@ -1,0 +1,27 @@
+<div class="product-container">
+  <!-- Formulario -->
+  <app-product-form (addProduct)="addProduct($event)"></app-product-form>
+
+  <!-- Contenedor derecho: buscador + lista -->
+  <div class="product-right">
+    <!-- Buscador -->
+    <div class="search-bar">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="🔍 Buscar producto por nombre o categoría">
+    </div>
+
+    <!-- Lista de productos -->
+    <div class="product-list">
+      <div class="product-card" 
+           *ngFor="let product of filteredProducts(); index as i; trackBy: trackByIndex"
+           [ngClass]="product.category.toLowerCase()">
+        <img [src]="product.imageUrl" [alt]="product.name" class="product-img">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <p><strong>Categoría:</strong> {{ product.category }}</p>
+        <p><strong>Precio:</strong> S/ {{ product.price }}</p>
+        <p><strong>Cantidad:</strong> {{ product.quantity }}</p>
+        <button class="btn-delete" (click)="removeProduct(i)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>

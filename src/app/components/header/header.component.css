@@ -1,0 +1,80 @@
+/* Contenedor principal del header */
+.header {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB, #3B82F6, #60A5FA);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+
+  color: white;
+  padding: 1.5rem 1rem; /* más compacto */
+  text-align: center;
+  border-radius: 0 0 25px 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animación de gradiente */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Título principal */
+.header h1 {
+  margin: 0;
+  font-size: 2rem; /* más pequeño */
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255,255,255,0.6), 0 0 20px rgba(255,255,255,0.3);
+  position: relative;
+  transition: transform 0.5s, text-shadow 0.5s;
+}
+.header h1:hover {
+  transform: scale(1.03) rotate(-1deg);
+  text-shadow: 0 0 15px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.5);
+}
+
+/* Subtítulo */
+.header p {
+  margin-top: 0.6rem;
+  font-size: 1rem; /* más pequeño */
+  font-weight: 300;
+  opacity: 0.95;
+  border-top: 1px solid rgba(255,255,255,0.3);
+  padding-top: 0.4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+  color: #e0f0ff;
+}
+
+/* Decoraciones brillantes dinámicas */
+.header::before,
+.header::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  filter: blur(50px);
+  animation: moveLights 15s ease-in-out infinite;
+}
+.header::before {
+  width: 150px; height: 150px; /* más pequeño */
+  top: -40px; left: -40px;
+}
+.header::after {
+  width: 120px; height: 120px; /* más pequeño */
+  bottom: -30px; right: -30px;
+}
+
+/* Animación luces decorativas */
+@keyframes moveLights {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(15px, 10px) rotate(30deg); }
+}

@@ -1,0 +1,27 @@
+<h2>Formulario de Producto</h2>
+<form (ngSubmit)="submitProduct()" class="product-form">
+
+  <label>Nombre:</label>
+  <input type="text" [(ngModel)]="newProduct.name" name="name" required minlength="3">
+
+  <label>Descripción:</label>
+  <textarea [(ngModel)]="newProduct.description" name="description" required minlength="5"></textarea>
+
+  <label>Categoría:</label>
+  <select [(ngModel)]="newProduct.category" name="category" required>
+    <option value="Fruta">Fruta</option>
+    <option value="Verdura">Verdura</option>
+    <option value="Bebida">Bebida</option>
+  </select>
+
+  <label>Precio:</label>
+  <input type="number" [(ngModel)]="newProduct.price" name="price" min="0.1" required>
+
+  <label>Cantidad:</label>
+  <input type="number" [(ngModel)]="newProduct.quantity" name="quantity" min="1" required>
+
+  <label>URL de Imagen:</label>
+  <input type="url" [(ngModel)]="newProduct.imageUrl" name="imageUrl" required pattern="https?://.+\.(jpg|jpeg|png)">
+
+  <button type="submit">Agregar Producto</button>
+</form>

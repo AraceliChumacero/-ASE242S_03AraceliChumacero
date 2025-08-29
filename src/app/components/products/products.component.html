@@ -1,0 +1,77 @@
+<h2>Formulario de Productos</h2>
+
+<form (ngSubmit)="addProduct()" #productForm="ngForm" class="product-form">
+
+  <!-- Nombre -->
+  <label>Nombre:</label>
+  <input type="text" [(ngModel)]="newProduct.name" name="name"
+         required minlength="3" #name="ngModel">
+  <div *ngIf="name.invalid && name.touched" class="error">
+    <small *ngIf="name.errors?.['required']">⚠️ El nombre es obligatorio.</small>
+    <small *ngIf="name.errors?.['minlength']">⚠️ Debe tener al menos 3 caracteres.</small>
+  </div>
+
+  <!-- Descripción -->
+  <label>Descripción:</label>
+  <textarea [(ngModel)]="newProduct.description" name="description"
+            required minlength="5" #desc="ngModel"></textarea>
+  <div *ngIf="desc.invalid && desc.touched" class="error">
+    <small *ngIf="desc.errors?.['required']">⚠️ La descripción es obligatoria.</small>
+    <small *ngIf="desc.errors?.['minlength']">⚠️ Debe tener al menos 5 caracteres.</small>
+  </div>
+
+  <!-- Categoría -->
+  <label>Categoría:</label>
+  <select [(ngModel)]="newProduct.category" name="category" required>
+    <option value="Fruta">Fruta</option>
+    <option value="Verdura">Verdura</option>
+    <option value="Bebida">Bebida</option>
+  </select>
+
+  <!-- Precio -->
+  <label>Precio:</label>
+  <input type="number" [(ngModel)]="newProduct.price" name="price"
+         required min="0.1" #price="ngModel">
+  <div *ngIf="price.invalid && price.touched" class="error">
+    <small *ngIf="price.errors?.['required']">⚠️ El precio es obligatorio.</small>
+    <small *ngIf="price.errors?.['min']">⚠️ Debe ser mayor a 0.</small>
+  </div>
+
+  <!-- Cantidad -->
+  <label>Cantidad:</label>
+  <input type="number" [(ngModel)]="newProduct.quantity" name="quantity"
+         required min="1" #quantity="ngModel">
+  <div *ngIf="quantity.invalid && quantity.touched" class="error">
+    <small *ngIf="quantity.errors?.['required']">⚠️ La cantidad es obligatoria.</small>
+    <small *ngIf="quantity.errors?.['min']">⚠️ Debe ser al menos 1.</small>
+  </div>
+
+  <!-- Imagen -->
+  <label>URL de Imagen:</label>
+  <input type="url" [(ngModel)]="newProduct.imageUrl" name="imageUrl"
+         required #img="ngModel">
+  <div *ngIf="img.invalid && img.touched" class="error">
+    <small *ngIf="img.errors?.['required']">⚠️ La URL es obligatoria.</small>
+    <small *ngIf="img.errors?.['pattern']">⚠️ Debe ser una URL válida.</small>
+  </div>
+
+  <!-- Botón de agregar -->
+  <button type="submit" [disabled]="productForm.invalid">Agregar Producto</button>
+</form>
+
+<hr>
+
+<h2>Lista de Productos</h2>
+<p *ngIf="products.length === 0">No hay productos en la lista</p>
+
+<div class="product-list">
+  <div class="product-card" *ngFor="let p of products; let i = index" [ngClass]="{'low-stock': p.quantity < 5}">
+    <img [src]="p.imageUrl" [alt]="p.name">
+    <h3>{{ p.name }}</h3>
+    <p><strong>{{ p.category }}</strong></p>
+    <p>{{ p.description }}</p>
+    <p>💲 {{ p.price }}</p>
+    <p>Cantidad: {{ p.quantity }}</p>
+    <button (click)="removeProduct(i)">Eliminar</button>
+  </div>
+</div>
